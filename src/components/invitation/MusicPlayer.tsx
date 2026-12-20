@@ -9,24 +9,77 @@ type MusicPlayerProps = {
   playing: boolean;
 };
 
+const TARGET_VOLUME = 0.55;
+const FADE_IN_MS = 3800;
+const FADE_OUT_MS = 500;
+
+function fadeVolume(
+  audio: HTMLAudioElement,
+  from: number,
+  to: number,
+  duration: number,
+  signal: { cancelled: boolean },
+) {
+  return new Promise<void>((resolve) => {
+    const start = performance.now();
+    audio.volume = Math.min(1, Math.max(0, from));
+    const tick = (now: number) => {
+      if (signal.cancelled) {
+        resolve();
+        return;
+      }
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = progress * progress * (3 - 2 * progress);
+      audio.volume = Math.min(1, Math.max(0, from + (to - from) * eased));
+      if (progress < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        resolve();
+      }
+    };
+    requestAnimationFrame(tick);
+  });
+}
+
 export function MusicPlayer({ src, title, playing }: MusicPlayerProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const fadeRef = useRef({ cancelled: false });
   const [isPlaying, setIsPlaying] = useState(false);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (audio) audio.volume = 0;
+  }, []);
 
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio || !src) return;
 
+    fadeRef.current.cancelled = true;
+    const signal = { cancelled: false };
+    fadeRef.current = signal;
+
     if (playing) {
-      audio.volume = 0.55;
+      audio.volume = 0;
       audio
         .play()
-        .then(() => setIsPlaying(true))
+        .then(async () => {
+          setIsPlaying(true);
+          await fadeVolume(audio, 0, TARGET_VOLUME, FADE_IN_MS, signal);
+        })
         .catch(() => setIsPlaying(false));
     } else {
-      audio.pause();
-      setIsPlaying(false);
+      fadeVolume(audio, audio.volume, 0, FADE_OUT_MS, signal).then(() => {
+        if (!signal.cancelled) {
+          audio.pause();
+          setIsPlaying(false);
+        }
+      });
     }
+
+    return () => {
+      signal.cancelled = true;
+    };
   }, [playing, src]);
 
   if (!src) return null;
@@ -34,13 +87,24 @@ export function MusicPlayer({ src, title, playing }: MusicPlayerProps) {
   async function toggle() {
     const audio = audioRef.current;
     if (!audio) return;
+
+    fadeRef.current.cancelled = true;
+    const signal = { cancelled: false };
+    fadeRef.current = signal;
+
     if (isPlaying) {
-      audio.pause();
-      setIsPlaying(false);
+      await fadeVolume(audio, audio.volume, 0, FADE_OUT_MS, signal);
+      if (!signal.cancelled) {
+        audio.pause();
+        setIsPlaying(false);
+      }
       return;
     }
+
+    audio.volume = 0;
     await audio.play();
     setIsPlaying(true);
+    await fadeVolume(audio, 0, TARGET_VOLUME, FADE_IN_MS, signal);
   }
 
   return (

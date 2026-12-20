@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Calendar, Clock, MapPin, Navigation } from "lucide-react";
 import type { InvitationPayload } from "@/lib/invite";
 import { OpeningCover } from "@/components/invitation/OpeningCover";
+import { OpeningLeaves } from "@/components/invitation/OpeningLeaves";
 import { Petals } from "@/components/invitation/Petals";
 import { MusicPlayer } from "@/components/invitation/MusicPlayer";
 import {
@@ -75,6 +76,7 @@ export function InvitationView({ payload }: { payload: InvitationPayload }) {
         <CornerFlourish className="pointer-events-none absolute right-3 bottom-3 z-10 h-16 w-16 rotate-180 opacity-70 ornament-float" />
 
         {opened ? <Petals /> : null}
+        <OpeningLeaves active={opened} />
 
         <AnimatePresence>
           {!opened ? (
@@ -83,12 +85,10 @@ export function InvitationView({ payload }: { payload: InvitationPayload }) {
               className="absolute inset-0 z-50"
               exit={{
                 opacity: 0,
-                y: -90,
-                scale: 1.08,
-                rotate: -4,
-                filter: "blur(14px)",
+                y: -18,
+                scale: 0.985,
               }}
-              transition={{ duration: 0.95, ease: easeOut }}
+              transition={{ duration: 1.35, ease: easeOut }}
             >
               <OpeningCover
                 guestName={guest.name}
@@ -98,18 +98,6 @@ export function InvitationView({ payload }: { payload: InvitationPayload }) {
                 onOpen={() => setOpened(true)}
               />
             </motion.div>
-          ) : null}
-        </AnimatePresence>
-
-        <AnimatePresence>
-          {opened ? (
-            <motion.div
-              key="flash"
-              className="pointer-events-none absolute inset-0 z-40 bg-[radial-gradient(circle,rgba(196,165,116,0.45),transparent_60%)]"
-              initial={{ opacity: 0.85 }}
-              animate={{ opacity: 0 }}
-              transition={{ duration: 1.25, ease: easeOut }}
-            />
           ) : null}
         </AnimatePresence>
 
