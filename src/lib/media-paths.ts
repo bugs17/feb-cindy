@@ -1,11 +1,7 @@
 import { stat } from "fs/promises";
 import path from "path";
 
-export const BUNDLED_PHOTOS = [
-  "cindy-febrian.jpg",
-  "cindy-febrian-adat.jpg",
-  "cindy-febrian-grotto.jpg",
-] as const;
+export { BUNDLED_PHOTOS, isBundledPhoto } from "@/lib/bundled-photos";
 
 export function musicDir() {
   return process.env.MUSIC_DIR ?? path.join(process.cwd(), "uploads", "music");
@@ -25,10 +21,6 @@ export function safeMusicName(filename: string) {
 
 export function safeGalleryName(filename: string) {
   return /^[A-Za-z0-9._-]+\.(jpe?g|png|webp)$/i.test(filename) ? filename : null;
-}
-
-export function isBundledPhoto(filename: string) {
-  return (BUNDLED_PHOTOS as readonly string[]).includes(filename);
 }
 
 export async function resolvePublicImage(filename: string) {

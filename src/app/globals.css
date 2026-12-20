@@ -66,12 +66,93 @@ body {
   position: relative;
   margin: 0 auto;
   width: min(100%, 480px);
-  min-height: 100dvh;
+  height: 100dvh;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.9), transparent 42%),
-    linear-gradient(180deg, #fffdf9 0%, #f7eee6 100%);
+  background: #14080a;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+
+.invite-snap {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.snap-slide {
+  position: relative;
+  min-height: 100dvh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.snap-slide.snap-tall {
+  scroll-snap-stop: normal;
+}
+
+.slide-bg {
+  position: absolute;
+  inset: -10%;
+  background-size: cover;
+  background-position: center 28%;
+  animation: slide-ken 22s ease-in-out infinite alternate;
+}
+
+.slide-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(20, 8, 10, 0.28) 0%, rgba(20, 8, 10, 0.52) 42%, rgba(20, 8, 10, 0.88) 100%);
+}
+
+.slide-overlay-soft {
+  background:
+    linear-gradient(180deg, rgba(20, 8, 10, 0.2) 0%, rgba(20, 8, 10, 0.45) 50%, rgba(20, 8, 10, 0.78) 100%);
+}
+
+.slide-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4.5rem 1.4rem 5.5rem;
+}
+
+.glass-panel {
+  width: 100%;
+  border-radius: 1.5rem;
+  background: rgba(255, 253, 249, 0.9);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(12px);
+}
+
+.scroll-hint {
+  animation: scroll-hint 2.2s ease-in-out infinite;
+}
+
+@keyframes slide-ken {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.14);
+  }
+}
+
+@keyframes scroll-hint {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(8px);
+    opacity: 1;
+  }
 }
 
 .paper-grain::before {
@@ -566,7 +647,9 @@ body {
   .music-ring,
   .photo-ornate img,
   .photo-arch-window img,
-  .photo-shine::after {
+  .photo-shine::after,
+  .slide-bg,
+  .scroll-hint {
     animation: none !important;
   }
 }

@@ -2,11 +2,7 @@
 
 import { motion } from "framer-motion";
 import {
-  CornerFlourish,
-  Diamond,
   DividerOrnament,
-  Leaf,
-  SectionDecor,
   Sparkle,
   TextFlourish,
   WaxSeal,
@@ -29,20 +25,15 @@ export function OpeningCover({
   onOpen,
 }: OpeningCoverProps) {
   return (
-    <div className="absolute inset-0 overflow-hidden bg-[linear-gradient(180deg,#fffdf9_0%,#f4e6dc_100%)]">
-      <CornerFlourish className="absolute top-4 left-4 h-24 w-24 ornament-float" />
-      <CornerFlourish className="absolute top-4 right-4 h-24 w-24 rotate-90 ornament-float" />
-      <CornerFlourish className="absolute bottom-4 left-4 h-24 w-24 -rotate-90 ornament-float" />
-      <CornerFlourish className="absolute right-4 bottom-4 h-24 w-24 rotate-180 ornament-float" />
-
-      <SectionDecor />
-      <Leaf className="absolute top-24 left-6 h-7 w-7 opacity-40" />
-      <Leaf className="absolute top-28 right-6 h-7 w-7 opacity-40" />
-      <Diamond className="absolute top-[38%] left-5 h-3 w-3 opacity-50" gold />
-      <Diamond className="absolute top-[42%] right-5 h-3 w-3 opacity-50" gold />
-      <Sparkle className="absolute top-[18%] left-[12%] h-4 w-4" delay={0.2} />
-      <Sparkle className="absolute top-[20%] right-[10%] h-3 w-3" delay={1.1} />
-      <Sparkle className="absolute bottom-[22%] left-[16%] h-3.5 w-3.5" delay={0.7} />
+    <div className="absolute inset-0 overflow-hidden bg-[#14080a]">
+      <div
+        className="slide-bg"
+        style={{
+          backgroundImage: 'url("/images/extra-back.jpg")',
+          backgroundPosition: "center 22%",
+        }}
+      />
+      <div className="slide-overlay" />
 
       <motion.div
         className="relative z-[1] flex min-h-full flex-col items-center justify-center px-8 py-16 text-center"
@@ -51,14 +42,14 @@ export function OpeningCover({
         animate="show"
       >
         <motion.p
-          className="font-cinzel text-[11px] tracking-[0.38em] text-maroon/70 uppercase"
+          className="font-cinzel text-[11px] tracking-[0.38em] text-gold-soft/90 uppercase"
           variants={fadeUp}
         >
           <TextFlourish>The Wedding Of</TextFlourish>
         </motion.p>
 
         <motion.div className="mt-5" variants={fadeUp}>
-          <h1 className="font-script text-6xl text-maroon leading-none">
+          <h1 className="font-script text-6xl leading-none text-ivory">
             <span className="inline-flex items-center gap-2">
               <Sparkle className="h-4 w-4" delay={0.1} />
               <RevealName text={brideName} delay={0.28} />
@@ -73,7 +64,7 @@ export function OpeningCover({
           >
             &
           </motion.p>
-          <h1 className="font-script text-6xl text-maroon leading-none">
+          <h1 className="font-script text-6xl leading-none text-ivory">
             <span className="inline-flex items-center gap-2">
               <Sparkle className="h-4 w-4" delay={0.9} />
               <RevealName text={groomName} delay={0.62} />
@@ -87,20 +78,20 @@ export function OpeningCover({
         </motion.div>
 
         <motion.p
-          className="font-display mt-2 text-sm tracking-[0.22em] text-maroon/70 uppercase"
+          className="font-display mt-2 text-sm tracking-[0.22em] text-gold-soft uppercase"
           variants={fadeUp}
         >
           {dateLabel}
         </motion.p>
 
         <motion.div className="mt-10 flex flex-col items-center" variants={fadeUp}>
-          <p className="text-[11px] tracking-[0.2em] text-maroon/50 uppercase">
+          <p className="text-[11px] tracking-[0.2em] text-ivory/55 uppercase">
             Kepada Yth.
           </p>
-          <p className="font-display mt-2 max-w-[240px] text-2xl text-maroon shimmer-text">
+          <p className="font-display mt-2 max-w-[240px] text-2xl text-ivory">
             {guestName}
           </p>
-          <p className="mt-2 max-w-[220px] text-xs leading-5 text-maroon/55">
+          <p className="mt-2 max-w-[220px] text-xs leading-5 text-ivory/70">
             Tanpa mengurangi rasa hormat, kami mengundang Anda untuk membuka undangan ini.
           </p>
         </motion.div>

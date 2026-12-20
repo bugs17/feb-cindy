@@ -25,14 +25,9 @@ async function main() {
 
   const prisma = new PrismaClient();
   try {
-    for (const photo of photos) {
-      const existing = await prisma.galleryImage.findFirst({
-        where: { filename: photo.filename },
-      });
-      if (!existing) {
-        await prisma.galleryImage.create({ data: photo });
-      }
-    }
+    await prisma.galleryImage.deleteMany({
+      where: { filename: { in: photos.map((photo) => photo.filename) } },
+    });
   } finally {
     await prisma.$disconnect();
   }

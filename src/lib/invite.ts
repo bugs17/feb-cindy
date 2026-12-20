@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { getSettings } from "@/lib/settings";
-import { isBundledPhoto } from "@/lib/media-paths";
+import { isBundledPhoto } from "@/lib/bundled-photos";
 
 export async function getInvitationPayload(slug: string) {
   const guest = await prisma.guest.findUnique({
@@ -50,13 +50,13 @@ export async function getInvitationPayload(slug: string) {
       message: wish.message,
       createdAt: wish.createdAt.toISOString(),
     })),
-    gallery: gallery.map((image) => ({
-      id: image.id,
-      url: isBundledPhoto(image.filename)
-        ? `/images/${image.filename}`
-        : `/gallery/${image.filename}`,
-      caption: image.caption,
-    })),
+    gallery: gallery
+      .filter((image) => !isBundledPhoto(image.filename))
+      .map((image) => ({
+        id: image.id,
+        url: `/gallery/${image.filename}`,
+        caption: image.caption,
+      })),
   };
 }
 
