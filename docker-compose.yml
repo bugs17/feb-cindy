@@ -17,6 +17,9 @@ services:
       HOSTNAME: "0.0.0.0"
       PORT: "3000"
     restart: always
+    networks:
+      - default
+      - npm
     healthcheck:
       test:
         [
@@ -29,3 +32,8 @@ services:
       timeout: 5s
       retries: 5
       start_period: 40s
+
+networks:
+  npm:
+    external: true
+    name: nginx-proxy-manager_default
