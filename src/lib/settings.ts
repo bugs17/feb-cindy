@@ -32,6 +32,8 @@ export type WeddingSettings = {
   bankAccount: string;
   bankHolder: string;
   closingMessage: string;
+  hostsBride: string[];
+  hostsGroom: string[];
 };
 
 export const defaultSettings: WeddingSettings = {
@@ -80,6 +82,55 @@ export const defaultSettings: WeddingSettings = {
   bankHolder: "Aureilia Desindiyani Dosom",
   closingMessage:
     "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada kedua mempelai.",
+  hostsBride: [
+    "Yohanes Subarjo Dosom, S.Pd.",
+    "Remigius Suhardi Dosom, S.H., M.A.",
+    "Fransiskus Sales Parus, S.T.",
+    "Maria Fatmawati Dosom.",
+    "Quintus Syukur, S.H.",
+    "Adrianus Jebarus, S.E.",
+    "Libertus Jebarus, S.Fill.",
+    "Patrisidus Dado, S.H.",
+    "Drs. Darmaji.",
+    "Ludia Lenda Noya, S.Sos.",
+    "Agustinus Guar, S.Pd.",
+    "Tarsisius Jehadun.",
+    "Yohanes Brikinas Degoden.",
+    "Hilarius Numberem.",
+    "Fabianus Bambur.",
+    "Keluarga Besar Dosom Flores.",
+    "Keluarga Besar Murdani Jayapura.",
+    "Keluarga Besar Bidang SDA PUPR Boven Digoel.",
+    "Keluarga Besar IKM Tanah Merah.",
+    "Keluarga OMK Paroki Hati Kudus Tanah Merah.",
+  ],
+  hostsGroom: [
+    "Herman Silubun, S.Sos.",
+    "Drs. Viodorus Silubun.",
+    "Heribertus Silvinus Silubun, S.H.",
+    "Matheus, S.H., M.Kn.",
+    "Drs. Hypolitus Layanan, M.AP.",
+    "Pastor Ignasius Yosep Silubun, OFM.",
+    "Sr. Odillya Emiliana, S.Pd.",
+    "Laurensus Lebesuban.",
+    "Yanuarius Derwun Silubun.",
+    "Hendrikus Arlay, S.IP.",
+    "Septinus Manuel Yekusamon, S.KM.",
+    "Eduardus Silubun, S.Sos., MM.",
+    "Robert Silubun.",
+    "Paulus Silubun.",
+    "Quido Silubun.",
+    "Benyamin Buu, S.Pd.",
+    "Carolus Baromeus Ryan Silubun.",
+    "Antonius Timbiri, S.T., M.AP.",
+    "Leonardus Agus Sutikno, S.T.",
+    "Muhammad Rionaldi Lausiri.",
+    "Briptu Hagai F. Ulukyanan, S.H., M.M., C.MSP.",
+    "Tommy M. Labetubun, S.STP.",
+    "Keluarga Besar Silubun.",
+    "Keluarga Besar Layanan.",
+    "Ikatan Keluarga Kei Besar Kabupaten Boven Digoel.",
+  ],
 };
 
 export async function getSettings(): Promise<WeddingSettings> {
@@ -96,6 +147,16 @@ export async function getSettings(): Promise<WeddingSettings> {
       }
     } catch {
       story = defaultSettings.story;
+    }
+  }
+
+  function parseList(raw: string | undefined, fallback: string[]) {
+    if (!raw) return fallback;
+    try {
+      const parsed = JSON.parse(raw) as string[];
+      return Array.isArray(parsed) && parsed.length > 0 ? parsed : fallback;
+    } catch {
+      return fallback;
     }
   }
 
@@ -126,6 +187,8 @@ export async function getSettings(): Promise<WeddingSettings> {
     bankAccount: map.bankAccount ?? defaultSettings.bankAccount,
     bankHolder: map.bankHolder ?? defaultSettings.bankHolder,
     closingMessage: map.closingMessage ?? defaultSettings.closingMessage,
+    hostsBride: parseList(map.hostsBride, defaultSettings.hostsBride),
+    hostsGroom: parseList(map.hostsGroom, defaultSettings.hostsGroom),
   };
 }
 
@@ -157,6 +220,8 @@ export async function saveSettings(payload: WeddingSettings) {
     ["bankAccount", payload.bankAccount],
     ["bankHolder", payload.bankHolder],
     ["closingMessage", payload.closingMessage],
+    ["hostsBride", JSON.stringify(payload.hostsBride)],
+    ["hostsGroom", JSON.stringify(payload.hostsGroom)],
   ];
 
   await prisma.$transaction(

@@ -53,6 +53,9 @@ export function MusicPlayer({ src, title, playing }: MusicPlayerProps) {
         title={title ?? "Musik"}
         className="fixed bottom-5 right-[max(1.25rem,calc(50%-240px+1.25rem))] z-40 grid h-12 w-12 place-items-center rounded-full bg-maroon text-gold-soft shadow-xl ring-4 ring-white/70"
       >
+        {isPlaying ? (
+          <span className="music-ring pointer-events-none absolute -inset-1 rounded-full border border-gold/70 border-t-transparent" />
+        ) : null}
         <span className="absolute inset-0 animate-ping rounded-full bg-maroon/30" />
         {isPlaying ? (
           <Pause className="relative h-4 w-4" />

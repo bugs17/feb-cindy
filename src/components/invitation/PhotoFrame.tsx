@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { CornerFlourish } from "@/components/invitation/Ornaments";
+import { easeOut } from "@/components/invitation/motion";
 
 type PhotoFrameProps = {
   src: string;
@@ -22,29 +23,21 @@ export function PhotoFrame({
   imageClassName = "",
   eager = false,
 }: PhotoFrameProps) {
-  const motionProps = eager
-    ? {
-        initial: { opacity: 0, y: 18 },
-        animate: { opacity: 1, y: 0 },
-      }
-    : {
-        initial: { opacity: 0, y: 18 },
-        whileInView: { opacity: 1, y: 0 },
-        viewport: { once: true, amount: 0.35 },
-      };
-
   if (variant === "polaroid") {
     return (
       <motion.figure
         className={`photo-polaroid ${className}`}
-        initial={{ opacity: 0, y: 18, rotate: -8 }}
-        whileInView={eager ? undefined : { opacity: 1, y: 0, rotate: -2.5 }}
-        animate={eager ? { opacity: 1, y: 0, rotate: -2.5 } : undefined}
+        initial={{ opacity: 0, y: 28, rotate: -10, scale: 0.9 }}
+        whileInView={eager ? undefined : { opacity: 1, y: 0, rotate: -2.5, scale: 1 }}
+        animate={eager ? { opacity: 1, y: 0, rotate: -2.5, scale: 1 } : undefined}
         viewport={{ once: true, amount: 0.4 }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] as const }}
+        transition={{ duration: 0.85, type: "spring", stiffness: 140, damping: 14 }}
+        whileHover={{ scale: 1.05, rotate: 1.5, y: -6 }}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt={alt} className={`photo-polaroid-img ${imageClassName}`} />
+        <div className="photo-shine relative overflow-hidden">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={src} alt={alt} className={`photo-polaroid-img ${imageClassName}`} />
+        </div>
         {caption ? (
           <figcaption className="font-script mt-2 text-lg text-maroon">{caption}</figcaption>
         ) : null}
@@ -56,10 +49,14 @@ export function PhotoFrame({
     return (
       <motion.figure
         className={`photo-arch ${className}`}
-        {...motionProps}
-        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] as const }}
+        initial={{ opacity: 0, y: 30, scale: 0.92 }}
+        whileInView={eager ? undefined : { opacity: 1, y: 0, scale: 1 }}
+        animate={eager ? { opacity: 1, y: 0, scale: 1 } : undefined}
+        viewport={{ once: true, amount: 0.35 }}
+        transition={{ duration: 0.9, ease: easeOut }}
+        whileHover={{ y: -6, scale: 1.02 }}
       >
-        <div className="photo-arch-window">
+        <div className="photo-arch-window photo-shine">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={src} alt={alt} className={imageClassName} />
         </div>
@@ -75,14 +72,18 @@ export function PhotoFrame({
   return (
     <motion.figure
       className={`photo-ornate ${className}`}
-      {...motionProps}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] as const }}
+      initial={{ opacity: 0, y: 32, scale: 0.9, rotate: -2 }}
+      whileInView={eager ? undefined : { opacity: 1, y: 0, scale: 1, rotate: 0 }}
+      animate={eager ? { opacity: 1, y: 0, scale: 1, rotate: 0 } : undefined}
+      viewport={{ once: true, amount: 0.35 }}
+      transition={{ duration: 0.85, ease: easeOut }}
+      whileHover={{ y: -8, scale: 1.02 }}
     >
-      <CornerFlourish className="pointer-events-none absolute -top-2 -left-2 z-10 h-10 w-10" />
-      <CornerFlourish className="pointer-events-none absolute -top-2 -right-2 z-10 h-10 w-10 rotate-90" />
-      <CornerFlourish className="pointer-events-none absolute -bottom-2 -left-2 z-10 h-10 w-10 -rotate-90" />
-      <CornerFlourish className="pointer-events-none absolute -right-2 -bottom-2 z-10 h-10 w-10 rotate-180" />
-      <div className="photo-ornate-inner">
+      <CornerFlourish className="pointer-events-none absolute -top-2 -left-2 z-10 h-10 w-10 ornament-float" />
+      <CornerFlourish className="pointer-events-none absolute -top-2 -right-2 z-10 h-10 w-10 rotate-90 ornament-float" />
+      <CornerFlourish className="pointer-events-none absolute -bottom-2 -left-2 z-10 h-10 w-10 -rotate-90 ornament-float" />
+      <CornerFlourish className="pointer-events-none absolute -right-2 -bottom-2 z-10 h-10 w-10 rotate-180 ornament-float" />
+      <div className="photo-ornate-inner photo-shine">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={src} alt={alt} className={imageClassName} />
       </div>

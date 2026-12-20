@@ -35,7 +35,7 @@ export function CornerFlourish({ className = "" }: { className?: string }) {
 
 export function Diamond({ className = "", gold = false }: { className?: string; gold?: boolean }) {
   return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+    <svg viewBox="0 0 24 24" className={`diamond-spin ${className}`} aria-hidden="true">
       <path
         d="M12 2L22 12L12 22L2 12Z"
         fill={gold ? "#c4a574" : "#6f1d27"}
@@ -47,7 +47,7 @@ export function Diamond({ className = "", gold = false }: { className?: string; 
 
 export function Leaf({ className = "", gold = false }: { className?: string; gold?: boolean }) {
   return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+    <svg viewBox="0 0 24 24" className={`leaf-sway ${className}`} aria-hidden="true">
       <path
         d="M12 3c6 4 9 10 8 16-6-1-12-6-16-12 6 0 12 0 16-4-3 2-6 3-8 0Z"
         fill={gold ? "#c4a574" : "#6f1d27"}
@@ -57,9 +57,14 @@ export function Leaf({ className = "", gold = false }: { className?: string; gol
   );
 }
 
-export function Sparkle({ className = "" }: { className?: string }) {
+export function Sparkle({ className = "", delay = 0 }: { className?: string; delay?: number }) {
   return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      className={`sparkle-twinkle ${className}`}
+      style={{ animationDelay: `${delay}s` }}
+      aria-hidden="true"
+    >
       <path
         d="M12 2C12 8 8 12 2 12C8 12 12 16 12 22C12 16 16 12 22 12C16 12 12 8 12 2Z"
         fill="#c4a574"
@@ -70,7 +75,7 @@ export function Sparkle({ className = "" }: { className?: string }) {
 
 export function Ring({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+    <svg viewBox="0 0 24 24" className={`ring-spin ${className}`} aria-hidden="true">
       <circle cx="12" cy="12" r="8" fill="none" stroke="#c4a574" strokeWidth="1.4" />
       <circle cx="12" cy="12" r="3" fill="#6f1d27" />
     </svg>
@@ -181,12 +186,14 @@ export function SectionDecor({
       <Leaf className="absolute top-1/2 -right-1 h-9 w-9 rotate-12 opacity-25" gold={gold} />
       <Ring className="absolute bottom-16 left-5 h-6 w-6 opacity-30" />
       <Ring className="absolute right-6 bottom-24 h-5 w-5 opacity-25" />
-      <Sparkle className="absolute top-[18%] left-[18%] h-3 w-3 opacity-40" />
-      <Sparkle className="absolute top-[22%] right-[16%] h-2.5 w-2.5 opacity-35" />
-      <Sparkle className="absolute bottom-[20%] left-[22%] h-3 w-3 opacity-30" />
-      <span className="absolute top-10 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-gold/50" />
-      <span className="absolute bottom-10 left-[30%] h-1 w-1 rounded-full bg-maroon/30" />
-      <span className="absolute right-[28%] bottom-14 h-1.5 w-1.5 rounded-full bg-gold/40" />
+      <Sparkle className="absolute top-[18%] left-[18%] h-3 w-3 opacity-40" delay={0.2} />
+      <Sparkle className="absolute top-[22%] right-[16%] h-2.5 w-2.5 opacity-35" delay={0.8} />
+      <Sparkle className="absolute bottom-[20%] left-[22%] h-3 w-3 opacity-30" delay={1.4} />
+      <span className="dust top-10 left-1/2 -translate-x-1/2" />
+      <span className="dust bottom-10 left-[30%]" style={{ animationDelay: "0.6s" }} />
+      <span className="dust right-[28%] bottom-14" style={{ animationDelay: "1.2s" }} />
+      <span className="dust top-[42%] left-[12%]" style={{ animationDelay: "1.8s" }} />
+      <span className="dust top-[58%] right-[14%]" style={{ animationDelay: "0.3s" }} />
     </div>
   );
 }
@@ -197,8 +204,8 @@ export function Monogram({ letters }: { letters: string }) {
       <Sparkle className="absolute -top-3 left-1/2 h-4 w-4 -translate-x-1/2 opacity-80" />
       <Diamond className="absolute top-1/2 -left-5 h-3 w-3 -translate-y-1/2 opacity-70" gold />
       <Diamond className="absolute top-1/2 -right-5 h-3 w-3 -translate-y-1/2 opacity-70" gold />
-      <div className="absolute inset-0 rounded-full border border-gold/70" />
-      <div className="absolute inset-1.5 rounded-full border border-maroon/30" />
+      <div className="ring-spin absolute inset-0 rounded-full border border-gold/70" />
+      <div className="ring-spin-reverse absolute inset-1.5 rounded-full border border-maroon/30" />
       <div className="absolute inset-3 rounded-full bg-gradient-to-br from-maroon to-maroon-deep shadow-lg" />
       <span className="relative font-script text-4xl text-gold-soft">{letters}</span>
     </div>

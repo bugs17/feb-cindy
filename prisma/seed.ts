@@ -39,6 +39,8 @@ async function main() {
     ["bankAccount", defaultSettings.bankAccount],
     ["bankHolder", defaultSettings.bankHolder],
     ["closingMessage", defaultSettings.closingMessage],
+    ["hostsBride", JSON.stringify(defaultSettings.hostsBride)],
+    ["hostsGroom", JSON.stringify(defaultSettings.hostsGroom)],
   ];
 
   for (const [key, value] of settingEntries) {

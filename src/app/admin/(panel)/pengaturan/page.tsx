@@ -110,6 +110,26 @@ export default function SettingsPage() {
           value={settings.closingMessage}
           onChange={(v) => update("closingMessage", v)}
         />
+        <Area
+          label="Turut mengundang — pihak perempuan (satu baris satu nama)"
+          value={settings.hostsBride.join("\n")}
+          onChange={(v) =>
+            update(
+              "hostsBride",
+              v.split("\n").map((line) => line.trim()).filter(Boolean),
+            )
+          }
+        />
+        <Area
+          label="Turut mengundang — pihak laki-laki (satu baris satu nama)"
+          value={settings.hostsGroom.join("\n")}
+          onChange={(v) =>
+            update(
+              "hostsGroom",
+              v.split("\n").map((line) => line.trim()).filter(Boolean),
+            )
+          }
+        />
       </section>
 
       <section className="admin-card grid gap-4 p-5 md:grid-cols-3">
