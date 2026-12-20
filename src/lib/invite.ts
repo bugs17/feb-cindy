@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { getSettings } from "@/lib/settings";
+import { isBundledPhoto } from "@/lib/media-paths";
 
 export async function getInvitationPayload(slug: string) {
   const guest = await prisma.guest.findUnique({
@@ -41,7 +42,7 @@ export async function getInvitationPayload(slug: string) {
     },
     settings,
     music: activeMusic
-      ? { title: activeMusic.title, url: `/music/${activeMusic.filename}` }
+      ? { title: activeMusic.title, url: `/api/media/music/${activeMusic.filename}` }
       : null,
     wishes: wishes.map((wish) => ({
       id: wish.id,
@@ -51,7 +52,9 @@ export async function getInvitationPayload(slug: string) {
     })),
     gallery: gallery.map((image) => ({
       id: image.id,
-      url: `/gallery/${image.filename}`,
+      url: isBundledPhoto(image.filename)
+        ? `/images/${image.filename}`
+        : `/gallery/${image.filename}`,
       caption: image.caption,
     })),
   };

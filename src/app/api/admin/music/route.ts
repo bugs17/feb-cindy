@@ -4,8 +4,7 @@ import path from "path";
 import { nanoid } from "nanoid";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
-
-const MUSIC_DIR = path.join(process.cwd(), "public", "music");
+import { musicDir } from "@/lib/media-paths";
 
 export async function GET() {
   try {
@@ -46,10 +45,11 @@ export async function POST(request: Request) {
     );
   }
 
-  await mkdir(MUSIC_DIR, { recursive: true });
+  const dir = musicDir();
+  await mkdir(dir, { recursive: true });
   const filename = `${nanoid(10)}.mp3`;
   const buffer = Buffer.from(await file.arrayBuffer());
-  await writeFile(path.join(MUSIC_DIR, filename), buffer);
+  await writeFile(path.join(dir, filename), buffer);
 
   const count = await prisma.music.count();
   const track = await prisma.music.create({
@@ -106,7 +106,7 @@ export async function DELETE(request: Request) {
 
   await prisma.music.delete({ where: { id } });
   try {
-    await unlink(path.join(MUSIC_DIR, track.filename));
+    await unlink(path.join(musicDir(), track.filename));
   } catch {
     // file might already be missing
   }

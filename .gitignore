@@ -43,6 +43,9 @@ yarn-error.log*
 /public/music/*.mp3
 /public/gallery/*
 !/public/gallery/.gitkeep
+!/public/gallery/cindy-febrian.jpg
+!/public/gallery/cindy-febrian-adat.jpg
+!/public/gallery/cindy-febrian-grotto.jpg
 !/public/music/.gitkeep
 /uploads/
 

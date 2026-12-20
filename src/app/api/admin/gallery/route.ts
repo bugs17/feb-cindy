@@ -4,8 +4,9 @@ import path from "path";
 import { nanoid } from "nanoid";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
+import { galleryDir } from "@/lib/media-paths";
 
-const GALLERY_DIR = path.join(process.cwd(), "public", "gallery");
+const GALLERY_DIR = galleryDir();
 const ALLOWED = new Set(["image/jpeg", "image/png", "image/webp"]);
 
 export async function GET() {

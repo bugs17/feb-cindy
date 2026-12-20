@@ -16,6 +16,8 @@ services:
       NODE_ENV: production
       HOSTNAME: "0.0.0.0"
       PORT: "3000"
+      MUSIC_DIR: /app/uploads/music
+      GALLERY_DIR: /app/uploads/gallery
     restart: always
     networks:
       - default

@@ -111,7 +111,7 @@ export default function MusicPage() {
                 </div>
                 <div>
                   <p className="font-medium text-maroon-deep">{track.title}</p>
-                  <audio controls src={`/music/${track.filename}`} className="mt-2 h-8" />
+                  <audio controls src={`/api/media/music/${track.filename}`} className="mt-2 h-8" preload="metadata" />
                 </div>
               </div>
               <div className="flex items-center gap-2">
