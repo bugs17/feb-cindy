@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Feb Undangan
 
-## Getting Started
+Undangan nikah online dengan dashboard admin. Setiap hadirin mendapat tautan unik yang bisa disalin dan dikirim lewat WhatsApp secara manual.
 
-First, run the development server:
+## Fitur
+
+- Undangan personal per tamu (`/invite/[slug]`) bertema putih–maroon + animasi
+- Import CSV nama + nomor WhatsApp
+- Salin tautan undangan / buka chat WhatsApp siap kirim
+- Pilih lagu yang diputar saat undangan dibuka
+- RSVP, ucapan, galeri, dan pengaturan isi undangan
+
+## Mulai
 
 ```bash
+npm install
+npx prisma migrate dev
+npm run db:seed
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka [http://localhost:3000/admin](http://localhost:3000/admin)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Password default: `admin123` (ubah di `.env`)
+- Pratinjau undangan: [http://localhost:3000/invite/preview](http://localhost:3000/invite/preview)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## CSV tamu
 
-## Learn More
+```csv
+nama,whatsapp
+Budi Santoso,081234567890
+Siti Aminah,082345678901
+```
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Contoh file ada di `public/contoh-tamu.csv`.

@@ -32,6 +32,19 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# sqlite
+/prisma/*.db
+/prisma/*.db-journal
+/realDb/
+
+# uploaded media
+/public/music/*.mp3
+/public/gallery/*
+!/public/gallery/.gitkeep
+!/public/music/.gitkeep
+/uploads/
 
 # vercel
 .vercel

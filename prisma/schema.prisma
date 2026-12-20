@@ -1,0 +1,60 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Guest {
+  id        String   @id @default(cuid())
+  name      String
+  whatsapp  String   @unique
+  slug      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  rsvp      Rsvp?
+  wishes    Wish[]
+}
+
+model Rsvp {
+  id         String   @id @default(cuid())
+  guestId    String   @unique
+  guest      Guest    @relation(fields: [guestId], references: [id], onDelete: Cascade)
+  attending  Boolean
+  guestCount Int      @default(1)
+  message    String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Wish {
+  id        String   @id @default(cuid())
+  guestId   String?
+  guest     Guest?   @relation(fields: [guestId], references: [id], onDelete: SetNull)
+  name      String
+  message   String
+  createdAt DateTime @default(now())
+}
+
+model Music {
+  id        String   @id @default(cuid())
+  title     String
+  filename  String
+  isActive  Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Setting {
+  key   String @id
+  value String
+}
+
+model GalleryImage {
+  id        String   @id @default(cuid())
+  filename  String
+  caption   String   @default("")
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+}
