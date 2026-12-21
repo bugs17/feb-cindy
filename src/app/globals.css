@@ -126,6 +126,34 @@ body {
     linear-gradient(180deg, rgba(20, 8, 10, 0.2) 0%, rgba(20, 8, 10, 0.45) 50%, rgba(20, 8, 10, 0.78) 100%);
 }
 
+.cover-overlay {
+  background: transparent;
+}
+
+.cover-copy,
+.photo-copy {
+  color: #fffdf9;
+  font-weight: 600;
+  -webkit-text-stroke: 0.45px rgba(61, 12, 18, 0.88);
+  paint-order: stroke fill;
+  text-shadow:
+    0 1px 2px rgba(20, 8, 10, 0.95),
+    0 3px 12px rgba(20, 8, 10, 0.72);
+}
+
+.photo-title {
+  color: #6f1d27;
+  -webkit-text-stroke: 1px #fffdf9;
+  paint-order: stroke fill;
+  text-shadow:
+    0 0 6px #fffdf9,
+    0 0 16px #fffdf9,
+    1px 1px 0 #fffdf9,
+    -1px -1px 0 #fffdf9,
+    1px -1px 0 #fffdf9,
+    -1px 1px 0 #fffdf9;
+}
+
 .slide-body {
   position: relative;
   z-index: 1;
@@ -156,6 +184,13 @@ body {
 
 .cover-title {
   font-size: clamp(2.35rem, 11vw, 3.75rem);
+  -webkit-text-stroke: 1px #fffdf9;
+  paint-order: stroke fill;
+  text-shadow:
+    0 0 6px #fffdf9,
+    0 0 16px #fffdf9,
+    1px 1px 0 #fffdf9,
+    -1px -1px 0 #fffdf9;
 }
 
 .cover-seal {
@@ -171,32 +206,6 @@ body {
   .cover-seal {
     transform: scale(0.72);
   }
-}
-
-.gallery-mosaic {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  width: 100%;
-  height: 100%;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: repeat(3, minmax(0, 1fr));
-}
-
-.gallery-mosaic-cell {
-  position: relative;
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-}
-
-.gallery-mosaic-cell img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 28%;
 }
 
 .glass-panel {

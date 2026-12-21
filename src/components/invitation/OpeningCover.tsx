@@ -25,16 +25,16 @@ export function OpeningCover({
   onOpen,
 }: OpeningCoverProps) {
   return (
-    <div className="absolute inset-0 overflow-y-auto overflow-x-hidden bg-[#14080a]">
+    <div className="absolute inset-0 overflow-y-auto overflow-x-hidden bg-[#fffdf9]">
       <div className="slide-media">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           className="slide-photo"
-          src="/images/extra-back.jpg"
+          src="/images/extra-front.jpg"
           alt=""
-          style={{ objectPosition: "center 22%" }}
+          style={{ objectPosition: "center 18%" }}
         />
-        <div className="slide-overlay" />
+        <div className="slide-overlay cover-overlay" />
       </div>
 
       <motion.div
@@ -44,14 +44,14 @@ export function OpeningCover({
         animate="show"
       >
         <motion.p
-          className="font-cinzel text-[10px] tracking-[0.38em] text-gold-soft/90 uppercase sm:text-[11px]"
+          className="font-cinzel text-[10px] tracking-[0.38em] text-maroon uppercase sm:text-[11px] [text-shadow:0_1px_8px_#fffdf9]"
           variants={fadeUp}
         >
           <TextFlourish>The Wedding Of</TextFlourish>
         </motion.p>
 
         <motion.div variants={fadeUp}>
-          <h1 className="cover-title font-script leading-none text-ivory">
+          <h1 className="cover-title font-script leading-none text-maroon">
             <span className="inline-flex items-center gap-2">
               <Sparkle className="h-3.5 w-3.5" delay={0.1} />
               <RevealName text={brideName} delay={0.28} />
@@ -59,14 +59,14 @@ export function OpeningCover({
             </span>
           </h1>
           <motion.p
-            className="font-script my-0.5 text-2xl text-gold sm:text-3xl"
+            className="font-script my-0.5 text-2xl text-gold sm:text-3xl [text-shadow:0_1px_10px_#fffdf9]"
             initial={{ opacity: 0, scale: 0.4, rotate: -20 }}
             animate={{ opacity: 1, scale: 1, rotate: 0 }}
             transition={{ delay: 0.55, type: "spring", stiffness: 180, damping: 12 }}
           >
             &
           </motion.p>
-          <h1 className="cover-title font-script leading-none text-ivory">
+          <h1 className="cover-title font-script leading-none text-maroon">
             <span className="inline-flex items-center gap-2">
               <Sparkle className="h-3.5 w-3.5" delay={0.9} />
               <RevealName text={groomName} delay={0.62} />
@@ -80,20 +80,20 @@ export function OpeningCover({
         </motion.div>
 
         <motion.p
-          className="font-display text-xs tracking-[0.22em] text-gold-soft uppercase sm:text-sm"
+          className="cover-copy font-display text-xs tracking-[0.22em] uppercase sm:text-sm"
           variants={fadeUp}
         >
           {dateLabel}
         </motion.p>
 
         <motion.div className="flex flex-col items-center" variants={fadeUp}>
-          <p className="text-[10px] tracking-[0.2em] text-ivory/55 uppercase sm:text-[11px]">
+          <p className="cover-copy text-[10px] tracking-[0.2em] uppercase sm:text-[11px]">
             Kepada Yth.
           </p>
-          <p className="font-display mt-1 max-w-[240px] text-xl text-ivory sm:text-2xl">
+          <p className="cover-copy font-display mt-1 max-w-[240px] text-xl sm:text-2xl">
             {guestName}
           </p>
-          <p className="mt-1 max-w-[220px] text-[11px] leading-4 text-ivory/70 sm:text-xs sm:leading-5">
+          <p className="cover-copy mt-1 max-w-[220px] text-[11px] leading-4 sm:text-xs sm:leading-5">
             Tanpa mengurangi rasa hormat, kami mengundang Anda untuk membuka undangan ini.
           </p>
         </motion.div>

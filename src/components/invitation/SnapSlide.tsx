@@ -6,7 +6,7 @@ import { fadeUp, viewportOnce } from "@/components/invitation/motion";
 type SnapSlideProps = {
   bg: string;
   children: React.ReactNode;
-  overlay?: "dark" | "soft";
+  overlay?: "dark" | "soft" | "none";
   tall?: boolean;
   position?: string;
 };
@@ -14,16 +14,19 @@ type SnapSlideProps = {
 export function SnapSlide({
   bg,
   children,
-  overlay = "dark",
+  overlay = "none",
   tall = false,
   position = "center 28%",
 }: SnapSlideProps) {
+  const overlayClass =
+    overlay === "none" ? "cover-overlay" : overlay === "soft" ? "slide-overlay-soft" : "";
+
   return (
     <section className={`snap-slide ${tall ? "snap-tall" : ""}`}>
       <div className="slide-media">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="slide-photo" src={bg} alt="" style={{ objectPosition: position }} />
-        <div className={`slide-overlay ${overlay === "soft" ? "slide-overlay-soft" : ""}`} />
+        <div className={`slide-overlay ${overlayClass}`} />
       </div>
       <motion.div
         className={`slide-body ${tall ? "justify-start py-16" : ""}`}

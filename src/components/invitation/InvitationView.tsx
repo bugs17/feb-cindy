@@ -27,26 +27,18 @@ import {
   fadeUp,
   staggerParent,
 } from "@/components/invitation/motion";
-import { isBundledPhoto } from "@/lib/bundled-photos";
 
 const PHOTOS = {
-  adat: "/images/cindy-febrian-adat.jpg",
-  grotto: "/images/cindy-febrian-grotto.jpg",
-  polaroid: "/images/cindy-febrian.jpg",
-  back: "/images/extra-back.jpg",
-  vest: "/images/extra-vest.jpg",
-  field: "/images/extra-field.jpg",
+  couple: "/images/extra-front.jpg",
+  bride: "/images/extra-bride.jpg",
+  groom: "/images/extra-groom.jpg",
 };
 
 export function InvitationView({ payload }: { payload: InvitationPayload }) {
   const [opened, setOpened] = useState(false);
-  const { guest, settings, music, wishes, gallery } = payload;
+  const { guest, settings, music, wishes } = payload;
   const monogram = `${settings.brideName[0] ?? "C"}${settings.groomName[0] ?? "F"}`;
   const dateLabel = settings.akadDate;
-  const extraGallery = gallery.filter(
-    (image) => !isBundledPhoto(image.url.split("/").pop() ?? ""),
-  );
-  const mosaic = [PHOTOS.adat, PHOTOS.grotto, PHOTOS.polaroid, PHOTOS.back, PHOTOS.vest, PHOTOS.field];
 
   return (
     <div className="invite-shell">
@@ -79,11 +71,11 @@ export function InvitationView({ payload }: { payload: InvitationPayload }) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 className="slide-photo"
-                src={PHOTOS.adat}
+                src={PHOTOS.couple}
                 alt=""
-                style={{ objectPosition: "center 12%" }}
+                style={{ objectPosition: "center 18%" }}
               />
-              <div className="slide-overlay" />
+              <div className="slide-overlay cover-overlay" />
             </div>
             <motion.div
               className="slide-body text-center"
@@ -92,7 +84,7 @@ export function InvitationView({ payload }: { payload: InvitationPayload }) {
               animate="show"
             >
               <motion.p
-                className="font-cinzel text-[11px] tracking-[0.4em] text-gold-soft uppercase"
+                className="photo-copy font-cinzel text-[11px] tracking-[0.4em] uppercase"
                 variants={fadeUp}
               >
                 <TextFlourish>We Are Getting Married</TextFlourish>
@@ -101,7 +93,7 @@ export function InvitationView({ payload }: { payload: InvitationPayload }) {
                 <Monogram letters={monogram} />
               </motion.div>
               <motion.h2
-                className="font-script mt-5 text-6xl leading-none text-ivory"
+                className="photo-title font-script mt-5 text-6xl leading-none"
                 variants={fadeUp}
               >
                 <span className="inline-flex items-center gap-2">
@@ -126,28 +118,28 @@ export function InvitationView({ payload }: { payload: InvitationPayload }) {
               <motion.div variants={fadeUp}>
                 <DividerOrnament />
               </motion.div>
-              <motion.p className="font-display text-lg tracking-wide text-gold-soft" variants={fadeUp}>
+              <motion.p className="photo-copy font-display text-lg tracking-wide" variants={fadeUp}>
                 {settings.akadDate}
               </motion.p>
               <motion.p
-                className="mt-6 max-w-[300px] text-sm leading-6 text-ivory/80"
+                className="photo-copy mt-6 max-w-[300px] text-sm leading-6"
                 variants={fadeUp}
               >
                 {settings.openingMessage}
               </motion.p>
-              <ChevronDown className="scroll-hint mt-10 h-6 w-6 text-gold-soft" />
+              <ChevronDown className="scroll-hint mt-10 h-6 w-6 text-maroon" />
             </motion.div>
           </section>
 
-          <SnapSlide bg={PHOTOS.grotto} overlay="soft" position="center 30%">
-            <TitleFlourish eyebrow={settings.quoteSource} light />
-            <p className="font-display max-w-[320px] text-center text-[1.35rem] leading-8 text-ivory">
+          <SnapSlide bg={PHOTOS.couple} position="center 18%">
+            <TitleFlourish eyebrow={settings.quoteSource} />
+            <p className="photo-copy font-display max-w-[320px] text-center text-[1.35rem] leading-8">
               “{settings.quote}”
             </p>
           </SnapSlide>
 
-          <SnapSlide bg={PHOTOS.polaroid} position="center 18%">
-            <TitleFlourish eyebrow="The Bride" light>
+          <SnapSlide bg={PHOTOS.bride} overlay="none" position="center 12%">
+            <TitleFlourish eyebrow="The Bride">
               Mempelai Wanita
             </TitleFlourish>
             <div className="glass-panel px-6 py-8 text-center">
@@ -159,8 +151,8 @@ export function InvitationView({ payload }: { payload: InvitationPayload }) {
             </div>
           </SnapSlide>
 
-          <SnapSlide bg={PHOTOS.vest} position="center 40%">
-            <TitleFlourish eyebrow="The Groom" light>
+          <SnapSlide bg={PHOTOS.groom} overlay="none" position="center 12%">
+            <TitleFlourish eyebrow="The Groom">
               Mempelai Pria
             </TitleFlourish>
             <div className="glass-panel px-6 py-8 text-center">
@@ -172,18 +164,18 @@ export function InvitationView({ payload }: { payload: InvitationPayload }) {
             </div>
           </SnapSlide>
 
-          <SnapSlide bg={PHOTOS.back} position="center 18%">
-            <TitleFlourish eyebrow="Counting Down" light>
+          <SnapSlide bg={PHOTOS.couple} position="center 18%">
+            <TitleFlourish eyebrow="Counting Down">
               Menuju Hari Bahagia
             </TitleFlourish>
             <Countdown target={settings.weddingDate} />
-            <p className="font-cinzel mt-6 text-[11px] tracking-[0.28em] text-gold-soft uppercase">
+            <p className="photo-copy font-cinzel mt-6 text-[11px] tracking-[0.28em] uppercase">
               We can&apos;t wait to celebrate with you
             </p>
           </SnapSlide>
 
-          <SnapSlide bg={PHOTOS.field} overlay="soft">
-            <TitleFlourish eyebrow="Our Story" light>
+          <SnapSlide bg={PHOTOS.bride} position="center 18%">
+            <TitleFlourish eyebrow="Our Story">
               Kisah Kami
             </TitleFlourish>
             <div className="relative w-full space-y-8 pl-4">
@@ -198,15 +190,15 @@ export function InvitationView({ payload }: { payload: InvitationPayload }) {
                   transition={{ delay: index * 0.16, duration: 0.7, ease: easeOut }}
                 >
                   <span className="absolute top-1.5 left-0 h-3.5 w-3.5 rounded-full border-2 border-gold bg-maroon" />
-                  <p className="font-display text-xl text-ivory">{beat.title}</p>
-                  <p className="mt-1 text-sm leading-6 text-ivory/75">{beat.text}</p>
+                  <p className="photo-title font-display text-xl">{beat.title}</p>
+                  <p className="photo-copy mt-1 text-sm leading-6">{beat.text}</p>
                 </motion.div>
               ))}
             </div>
           </SnapSlide>
 
-          <SnapSlide bg={PHOTOS.grotto} tall>
-            <TitleFlourish eyebrow="Wedding Event" light>
+          <SnapSlide bg={PHOTOS.couple} tall position="center 18%">
+            <TitleFlourish eyebrow="Wedding Event">
               Rangkaian Acara
             </TitleFlourish>
             <div className="w-full space-y-5">
@@ -263,54 +255,14 @@ export function InvitationView({ payload }: { payload: InvitationPayload }) {
                 />
               </div>
             ) : (
-              <p className="mt-3 flex items-center justify-center gap-2 text-xs text-ivory/70">
+              <p className="photo-copy mt-3 flex items-center justify-center gap-2 text-xs">
                 <MapPin className="h-3.5 w-3.5" /> Lokasi dapat dibuka melalui Google Maps
               </p>
             )}
           </SnapSlide>
 
-          <section className="snap-slide">
-            <div className="slide-media">
-              <div className="gallery-mosaic">
-                {mosaic.map((src) => (
-                  <div key={src} className="gallery-mosaic-cell">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={src} alt="" />
-                  </div>
-                ))}
-              </div>
-              <div className="slide-overlay slide-overlay-soft" />
-            </div>
-            <div className="slide-body">
-              <TitleFlourish eyebrow="Gallery" light>
-                Momen Kami
-              </TitleFlourish>
-              {extraGallery.length > 0 ? (
-                <div className="mt-4 grid w-full grid-cols-2 gap-3">
-                  {extraGallery.map((image, index) => (
-                    <motion.figure
-                      key={image.id}
-                      className="relative overflow-hidden rounded-2xl border border-white/30 bg-white aspect-square"
-                      initial={{ opacity: 0, scale: 0.88 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: index * 0.08 }}
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={image.url}
-                        alt={image.caption || "Galeri"}
-                        className="absolute inset-0 h-full w-full object-cover"
-                      />
-                    </motion.figure>
-                  ))}
-                </div>
-              ) : null}
-            </div>
-          </section>
-
-          <SnapSlide bg={PHOTOS.field} tall>
-            <TitleFlourish eyebrow="RSVP" light>
+          <SnapSlide bg={PHOTOS.groom} tall position="center 12%">
+            <TitleFlourish eyebrow="RSVP">
               Konfirmasi Kehadiran
             </TitleFlourish>
             <div className="w-full">
@@ -318,8 +270,8 @@ export function InvitationView({ payload }: { payload: InvitationPayload }) {
             </div>
           </SnapSlide>
 
-          <SnapSlide bg={PHOTOS.vest} tall position="center 40%">
-            <TitleFlourish eyebrow="Wedding Wish" light>
+          <SnapSlide bg={PHOTOS.bride} tall position="center 12%">
+            <TitleFlourish eyebrow="Wedding Wish">
               Ucapan & Doa
             </TitleFlourish>
             <div className="w-full">
@@ -331,11 +283,11 @@ export function InvitationView({ payload }: { payload: InvitationPayload }) {
             </div>
           </SnapSlide>
 
-          <SnapSlide bg={PHOTOS.grotto}>
-            <TitleFlourish eyebrow="Wedding Gift" light>
+          <SnapSlide bg={PHOTOS.couple} position="center 18%">
+            <TitleFlourish eyebrow="Wedding Gift">
               Tanda Kasih
             </TitleFlourish>
-            <p className="mx-auto max-w-[280px] text-center text-sm leading-6 text-ivory/80">
+            <p className="photo-copy mx-auto max-w-[280px] text-center text-sm leading-6">
               Doa restu Anda adalah hadiah terindah. Jika berkenan memberikan tanda kasih,
               dapat melalui:
             </p>
@@ -346,12 +298,12 @@ export function InvitationView({ payload }: { payload: InvitationPayload }) {
             />
           </SnapSlide>
 
-          <SnapSlide bg={PHOTOS.back} position="center 18%">
-            <TitleFlourish light>Terima Kasih</TitleFlourish>
-            <p className="font-display max-w-[320px] text-center text-xl leading-8 text-ivory">
+          <SnapSlide bg={PHOTOS.couple} position="center 18%">
+            <TitleFlourish>Terima Kasih</TitleFlourish>
+            <p className="photo-copy font-display max-w-[320px] text-center text-xl leading-8">
               {settings.closingMessage}
             </p>
-            <p className="font-script mt-8 text-5xl text-ivory">
+            <p className="photo-title font-script mt-8 text-5xl">
               <TextFlourish>
                 {settings.brideName} & {settings.groomName}
               </TextFlourish>

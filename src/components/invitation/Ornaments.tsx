@@ -121,8 +121,8 @@ export function TitleFlourish({
   children?: React.ReactNode;
   light?: boolean;
 }) {
-  const ink = light ? "text-gold-soft" : "text-maroon/55";
-  const title = light ? "text-ivory" : "text-maroon";
+  const ink = "photo-copy";
+  const title = "photo-title";
 
   return (
     <div className="relative mb-8 text-center">
