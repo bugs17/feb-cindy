@@ -25,14 +25,14 @@ export function OpeningCover({
   onOpen,
 }: OpeningCoverProps) {
   return (
-    <div className="absolute inset-0 overflow-y-auto overflow-x-hidden bg-[#fffdf9]">
+    <div className="absolute inset-0 overflow-y-auto overflow-x-hidden bg-[#5a5558]">
       <div className="slide-media">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           className="slide-photo"
-          src="/images/extra-front.jpg"
+          src="/images/extra-cover.jpg"
           alt=""
-          style={{ objectPosition: "center 18%" }}
+          style={{ objectPosition: "center 22%" }}
         />
         <div className="slide-overlay cover-overlay" />
       </div>
