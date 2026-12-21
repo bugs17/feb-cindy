@@ -26,14 +26,16 @@ export function OpeningCover({
 }: OpeningCoverProps) {
   return (
     <div className="absolute inset-0 overflow-hidden bg-[#14080a]">
-      <div
-        className="slide-bg"
-        style={{
-          backgroundImage: 'url("/images/extra-back.jpg")',
-          backgroundPosition: "center 22%",
-        }}
-      />
-      <div className="slide-overlay" />
+      <div className="slide-media">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className="slide-photo"
+          src="/images/extra-back.jpg"
+          alt=""
+          style={{ objectPosition: "center 22%" }}
+        />
+        <div className="slide-overlay" />
+      </div>
 
       <motion.div
         className="relative z-[1] flex min-h-full flex-col items-center justify-center px-8 py-16 text-center"

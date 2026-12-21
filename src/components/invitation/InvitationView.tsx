@@ -75,18 +75,23 @@ export function InvitationView({ payload }: { payload: InvitationPayload }) {
         </AnimatePresence>
 
         <div className={opened ? "relative" : "hidden"}>
-          <motion.section
-            className="snap-slide"
-            variants={staggerParent}
-            initial="hidden"
-            animate="show"
-          >
-            <div
-              className="slide-bg"
-              style={{ backgroundImage: `url("${PHOTOS.adat}")`, backgroundPosition: "center 12%" }}
-            />
-            <div className="slide-overlay" />
-            <div className="slide-body text-center">
+          <section className="snap-slide">
+            <div className="slide-media">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                className="slide-photo"
+                src={PHOTOS.adat}
+                alt=""
+                style={{ objectPosition: "center 12%" }}
+              />
+              <div className="slide-overlay" />
+            </div>
+            <motion.div
+              className="slide-body text-center"
+              variants={staggerParent}
+              initial="hidden"
+              animate="show"
+            >
               <motion.p
                 className="font-cinzel text-[11px] tracking-[0.4em] text-gold-soft uppercase"
                 variants={fadeUp}
@@ -132,8 +137,8 @@ export function InvitationView({ payload }: { payload: InvitationPayload }) {
                 {settings.openingMessage}
               </motion.p>
               <ChevronDown className="scroll-hint mt-10 h-6 w-6 text-gold-soft" />
-            </div>
-          </motion.section>
+            </motion.div>
+          </section>
 
           <SnapSlide bg={PHOTOS.grotto} overlay="soft" position="center 30%">
             <TitleFlourish eyebrow={settings.quoteSource} light />
@@ -270,13 +275,15 @@ export function InvitationView({ payload }: { payload: InvitationPayload }) {
           </SnapSlide>
 
           <section className="snap-slide">
-            <div className="absolute inset-0 grid grid-cols-2 grid-rows-3">
-              {mosaic.map((src) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={src} src={src} alt="" className="h-full w-full object-cover" />
-              ))}
+            <div className="slide-media">
+              <div className="absolute inset-0 grid grid-cols-2 grid-rows-3">
+                {mosaic.map((src) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img key={src} src={src} alt="" className="h-full w-full object-cover" />
+                ))}
+              </div>
+              <div className="slide-overlay slide-overlay-soft" />
             </div>
-            <div className="absolute inset-0 bg-[#14080a]/45" />
             <div className="slide-body">
               <TitleFlourish eyebrow="Gallery" light>
                 Momen Kami

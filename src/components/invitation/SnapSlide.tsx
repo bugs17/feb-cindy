@@ -19,19 +19,21 @@ export function SnapSlide({
   position = "center 28%",
 }: SnapSlideProps) {
   return (
-    <motion.section
-      className={`snap-slide ${tall ? "snap-tall" : ""}`}
-      variants={fadeUp}
-      initial="hidden"
-      whileInView="show"
-      viewport={viewportOnce}
-    >
-      <div
-        className="slide-bg"
-        style={{ backgroundImage: `url("${bg}")`, backgroundPosition: position }}
-      />
-      <div className={`slide-overlay ${overlay === "soft" ? "slide-overlay-soft" : ""}`} />
-      <div className={`slide-body ${tall ? "justify-start py-16" : ""}`}>{children}</div>
-    </motion.section>
+    <section className={`snap-slide ${tall ? "snap-tall" : ""}`}>
+      <div className="slide-media">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="slide-photo" src={bg} alt="" style={{ objectPosition: position }} />
+        <div className={`slide-overlay ${overlay === "soft" ? "slide-overlay-soft" : ""}`} />
+      </div>
+      <motion.div
+        className={`slide-body ${tall ? "justify-start py-16" : ""}`}
+        variants={fadeUp}
+        initial="hidden"
+        whileInView="show"
+        viewport={viewportOnce}
+      >
+        {children}
+      </motion.div>
+    </section>
   );
 }
