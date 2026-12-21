@@ -115,7 +115,7 @@ export function MusicPlayer({ src, title, playing }: MusicPlayerProps) {
         onClick={toggle}
         aria-label={isPlaying ? "Jeda musik" : "Putar musik"}
         title={title ?? "Musik"}
-        className="fixed bottom-5 right-[max(1.25rem,calc(50%-240px+1.25rem))] z-40 grid h-12 w-12 place-items-center rounded-full bg-maroon text-gold-soft shadow-xl ring-4 ring-white/70"
+        className="absolute right-4 bottom-5 z-40 grid h-12 w-12 place-items-center rounded-full bg-maroon text-gold-soft shadow-xl ring-4 ring-white/70"
       >
         {isPlaying ? (
           <span className="music-ring pointer-events-none absolute -inset-1 rounded-full border border-gold/70 border-t-transparent" />

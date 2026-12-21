@@ -20,7 +20,6 @@ import { Countdown } from "@/components/invitation/Countdown";
 import { RsvpForm } from "@/components/invitation/RsvpForm";
 import { WishBoard } from "@/components/invitation/WishBoard";
 import { GiftCard } from "@/components/invitation/GiftCard";
-import { HostsSection } from "@/components/invitation/HostsSection";
 import {
   MotionCard,
   RevealName,
@@ -51,7 +50,7 @@ export function InvitationView({ payload }: { payload: InvitationPayload }) {
 
   return (
     <div className="invite-shell">
-      <div className={`invite-frame ${opened ? "invite-snap" : ""}`}>
+      <div className="invite-frame">
         {opened ? <Petals /> : null}
         <OpeningLeaves active={opened} />
 
@@ -74,7 +73,7 @@ export function InvitationView({ payload }: { payload: InvitationPayload }) {
           ) : null}
         </AnimatePresence>
 
-        <div className={opened ? "relative" : "hidden"}>
+        <div className={opened ? "invite-snap" : "hidden"}>
           <section className="snap-slide">
             <div className="slide-media">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -270,16 +269,14 @@ export function InvitationView({ payload }: { payload: InvitationPayload }) {
             )}
           </SnapSlide>
 
-          <SnapSlide bg={PHOTOS.adat} tall position="center 12%">
-            <HostsSection bride={settings.hostsBride} groom={settings.hostsGroom} />
-          </SnapSlide>
-
           <section className="snap-slide">
             <div className="slide-media">
-              <div className="absolute inset-0 grid grid-cols-2 grid-rows-3">
+              <div className="gallery-mosaic">
                 {mosaic.map((src) => (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img key={src} src={src} alt="" className="h-full w-full object-cover" />
+                  <div key={src} className="gallery-mosaic-cell">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={src} alt="" />
+                  </div>
                 ))}
               </div>
               <div className="slide-overlay slide-overlay-soft" />
@@ -293,7 +290,7 @@ export function InvitationView({ payload }: { payload: InvitationPayload }) {
                   {extraGallery.map((image, index) => (
                     <motion.figure
                       key={image.id}
-                      className="overflow-hidden rounded-2xl border border-white/30 bg-white aspect-square"
+                      className="relative overflow-hidden rounded-2xl border border-white/30 bg-white aspect-square"
                       initial={{ opacity: 0, scale: 0.88 }}
                       whileInView={{ opacity: 1, scale: 1 }}
                       viewport={{ once: true }}
@@ -303,7 +300,7 @@ export function InvitationView({ payload }: { payload: InvitationPayload }) {
                       <img
                         src={image.url}
                         alt={image.caption || "Galeri"}
-                        className="h-full w-full object-cover"
+                        className="absolute inset-0 h-full w-full object-cover"
                       />
                     </motion.figure>
                   ))}

@@ -25,7 +25,7 @@ export function OpeningCover({
   onOpen,
 }: OpeningCoverProps) {
   return (
-    <div className="absolute inset-0 overflow-hidden bg-[#14080a]">
+    <div className="absolute inset-0 overflow-y-auto overflow-x-hidden bg-[#14080a]">
       <div className="slide-media">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -38,62 +38,62 @@ export function OpeningCover({
       </div>
 
       <motion.div
-        className="relative z-[1] flex min-h-full flex-col items-center justify-center px-8 py-16 text-center"
+        className="cover-body"
         variants={staggerParent}
         initial="hidden"
         animate="show"
       >
         <motion.p
-          className="font-cinzel text-[11px] tracking-[0.38em] text-gold-soft/90 uppercase"
+          className="font-cinzel text-[10px] tracking-[0.38em] text-gold-soft/90 uppercase sm:text-[11px]"
           variants={fadeUp}
         >
           <TextFlourish>The Wedding Of</TextFlourish>
         </motion.p>
 
-        <motion.div className="mt-5" variants={fadeUp}>
-          <h1 className="font-script text-6xl leading-none text-ivory">
+        <motion.div variants={fadeUp}>
+          <h1 className="cover-title font-script leading-none text-ivory">
             <span className="inline-flex items-center gap-2">
-              <Sparkle className="h-4 w-4" delay={0.1} />
+              <Sparkle className="h-3.5 w-3.5" delay={0.1} />
               <RevealName text={brideName} delay={0.28} />
-              <Sparkle className="h-4 w-4" delay={0.6} />
+              <Sparkle className="h-3.5 w-3.5" delay={0.6} />
             </span>
           </h1>
           <motion.p
-            className="font-script my-1 text-3xl text-gold"
+            className="font-script my-0.5 text-2xl text-gold sm:text-3xl"
             initial={{ opacity: 0, scale: 0.4, rotate: -20 }}
             animate={{ opacity: 1, scale: 1, rotate: 0 }}
             transition={{ delay: 0.55, type: "spring", stiffness: 180, damping: 12 }}
           >
             &
           </motion.p>
-          <h1 className="font-script text-6xl leading-none text-ivory">
+          <h1 className="cover-title font-script leading-none text-ivory">
             <span className="inline-flex items-center gap-2">
-              <Sparkle className="h-4 w-4" delay={0.9} />
+              <Sparkle className="h-3.5 w-3.5" delay={0.9} />
               <RevealName text={groomName} delay={0.62} />
-              <Sparkle className="h-4 w-4" delay={1.3} />
+              <Sparkle className="h-3.5 w-3.5" delay={1.3} />
             </span>
           </h1>
         </motion.div>
 
-        <motion.div className="mt-6" variants={fadeUp}>
+        <motion.div variants={fadeUp}>
           <DividerOrnament />
         </motion.div>
 
         <motion.p
-          className="font-display mt-2 text-sm tracking-[0.22em] text-gold-soft uppercase"
+          className="font-display text-xs tracking-[0.22em] text-gold-soft uppercase sm:text-sm"
           variants={fadeUp}
         >
           {dateLabel}
         </motion.p>
 
-        <motion.div className="mt-10 flex flex-col items-center" variants={fadeUp}>
-          <p className="text-[11px] tracking-[0.2em] text-ivory/55 uppercase">
+        <motion.div className="flex flex-col items-center" variants={fadeUp}>
+          <p className="text-[10px] tracking-[0.2em] text-ivory/55 uppercase sm:text-[11px]">
             Kepada Yth.
           </p>
-          <p className="font-display mt-2 max-w-[240px] text-2xl text-ivory">
+          <p className="font-display mt-1 max-w-[240px] text-xl text-ivory sm:text-2xl">
             {guestName}
           </p>
-          <p className="mt-2 max-w-[220px] text-xs leading-5 text-ivory/70">
+          <p className="mt-1 max-w-[220px] text-[11px] leading-4 text-ivory/70 sm:text-xs sm:leading-5">
             Tanpa mengurangi rasa hormat, kami mengundang Anda untuk membuka undangan ini.
           </p>
         </motion.div>
@@ -101,7 +101,7 @@ export function OpeningCover({
         <motion.button
           type="button"
           onClick={onOpen}
-          className="btn-glow mt-10 inline-flex items-center gap-3 rounded-full bg-maroon px-7 py-3 text-sm tracking-[0.18em] text-ivory uppercase"
+          className="btn-glow inline-flex shrink-0 items-center gap-2 rounded-full bg-maroon px-6 py-2.5 text-xs tracking-[0.18em] text-ivory uppercase sm:gap-3 sm:px-7 sm:py-3 sm:text-sm"
           whileHover={{ scale: 1.06 }}
           whileTap={{ scale: 0.96 }}
           initial={{ opacity: 0, y: 18 }}
@@ -117,7 +117,7 @@ export function OpeningCover({
         </motion.button>
 
         <motion.div
-          className="mt-8"
+          className="cover-seal shrink-0"
           initial={{ opacity: 0, scale: 0.5, y: 24 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ delay: 1.2, type: "spring", stiffness: 160, damping: 12 }}
