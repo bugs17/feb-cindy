@@ -29,9 +29,12 @@ import {
 } from "@/components/invitation/motion";
 
 const PHOTOS = {
-  couple: "/images/extra-front.jpg",
+  cover: "/images/extra-cover.jpg",
+  couple: "/images/extra-front.jpg?v=3",
   bride: "/images/extra-bride.jpg",
   groom: "/images/extra-groom.jpg",
+  hands: "/images/extra-hands.jpg",
+  rings: "/images/extra-rings.jpg",
 };
 
 export function InvitationView({ payload }: { payload: InvitationPayload }) {
@@ -131,7 +134,7 @@ export function InvitationView({ payload }: { payload: InvitationPayload }) {
             </motion.div>
           </section>
 
-          <SnapSlide bg={PHOTOS.couple} position="center 18%">
+          <SnapSlide bg={PHOTOS.cover} position="center 22%">
             <TitleFlourish eyebrow={settings.quoteSource} />
             <p className="photo-copy font-display max-w-[320px] text-center text-[1.35rem] leading-8">
               “{settings.quote}”
@@ -164,7 +167,7 @@ export function InvitationView({ payload }: { payload: InvitationPayload }) {
             </div>
           </SnapSlide>
 
-          <SnapSlide bg={PHOTOS.couple} position="center 18%">
+          <SnapSlide bg={PHOTOS.rings} position="center 42%">
             <TitleFlourish eyebrow="Counting Down">
               Menuju Hari Bahagia
             </TitleFlourish>
@@ -174,7 +177,7 @@ export function InvitationView({ payload }: { payload: InvitationPayload }) {
             </p>
           </SnapSlide>
 
-          <SnapSlide bg={PHOTOS.bride} position="center 18%">
+          <SnapSlide bg={PHOTOS.hands} position="center 18%">
             <TitleFlourish eyebrow="Our Story">
               Kisah Kami
             </TitleFlourish>
@@ -197,7 +200,7 @@ export function InvitationView({ payload }: { payload: InvitationPayload }) {
             </div>
           </SnapSlide>
 
-          <SnapSlide bg={PHOTOS.couple} tall position="center 18%">
+          <SnapSlide bg={PHOTOS.cover} tall position="center 22%">
             <TitleFlourish eyebrow="Wedding Event">
               Rangkaian Acara
             </TitleFlourish>
@@ -261,7 +264,7 @@ export function InvitationView({ payload }: { payload: InvitationPayload }) {
             )}
           </SnapSlide>
 
-          <SnapSlide bg={PHOTOS.groom} tall position="center 12%">
+          <SnapSlide bg={PHOTOS.couple} tall position="center 18%">
             <TitleFlourish eyebrow="RSVP">
               Konfirmasi Kehadiran
             </TitleFlourish>
@@ -270,7 +273,7 @@ export function InvitationView({ payload }: { payload: InvitationPayload }) {
             </div>
           </SnapSlide>
 
-          <SnapSlide bg={PHOTOS.bride} tall position="center 12%">
+          <SnapSlide bg={PHOTOS.hands} tall position="center 18%">
             <TitleFlourish eyebrow="Wedding Wish">
               Ucapan & Doa
             </TitleFlourish>
@@ -283,7 +286,7 @@ export function InvitationView({ payload }: { payload: InvitationPayload }) {
             </div>
           </SnapSlide>
 
-          <SnapSlide bg={PHOTOS.couple} position="center 18%">
+          <SnapSlide bg={PHOTOS.rings} position="center 42%">
             <TitleFlourish eyebrow="Wedding Gift">
               Tanda Kasih
             </TitleFlourish>
@@ -298,7 +301,7 @@ export function InvitationView({ payload }: { payload: InvitationPayload }) {
             />
           </SnapSlide>
 
-          <SnapSlide bg={PHOTOS.couple} position="center 18%">
+          <SnapSlide bg={PHOTOS.cover} position="center 22%">
             <TitleFlourish>Terima Kasih</TitleFlourish>
             <p className="photo-copy font-display max-w-[320px] text-center text-xl leading-8">
               {settings.closingMessage}
