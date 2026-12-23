@@ -20,7 +20,6 @@ export async function getInvitationPayload(slug: string) {
     }),
     prisma.wish.findMany({
       orderBy: { createdAt: "desc" },
-      take: 40,
     }),
     prisma.galleryImage.findMany({
       orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }],

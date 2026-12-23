@@ -4,7 +4,6 @@ import { prisma } from "@/lib/prisma";
 export async function GET() {
   const wishes = await prisma.wish.findMany({
     orderBy: { createdAt: "desc" },
-    take: 40,
   });
   return NextResponse.json({ wishes });
 }

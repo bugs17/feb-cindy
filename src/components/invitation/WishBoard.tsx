@@ -86,23 +86,21 @@ export function WishBoard({
           Jadilah yang pertama memberi ucapan.
         </p>
       ) : (
-        <div className="wish-stage mt-6">
+        <div className="mt-6 space-y-3 pb-8">
           {wishes.map((wish, index) => (
             <motion.article
               key={wish.id}
-              className={`wish-bubble wish-bubble-${(index % 6) + 1}`}
-              style={{
-                animationDelay: `${(index % 7) * 0.35}s`,
-                animationDuration: `${4.2 + (index % 5) * 0.55}s`,
-              }}
-              initial={{ opacity: 0, scale: 0.7, y: 24 }}
-              whileInView={{ opacity: 1, scale: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ delay: (index % 6) * 0.08, type: "spring", stiffness: 160, damping: 14 }}
+              className="rounded-2xl bg-white/92 px-4 py-3 shadow-sm ring-1 ring-gold/25"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ delay: Math.min(index, 8) * 0.04, duration: 0.4 }}
             >
-              <div className="wish-avatar">{initialOf(wish.name)}</div>
-              <p className="font-display text-[15px] leading-tight text-maroon">{wish.name}</p>
-              <p className="mt-1 line-clamp-4 text-[12px] leading-4 text-maroon/70">
+              <div className="flex items-center gap-2">
+                <div className="wish-avatar mb-0">{initialOf(wish.name)}</div>
+                <p className="font-display text-[16px] leading-tight text-maroon">{wish.name}</p>
+              </div>
+              <p className="mt-2 whitespace-pre-wrap text-[13px] leading-5 text-maroon/80">
                 {wish.message}
               </p>
             </motion.article>
