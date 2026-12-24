@@ -79,7 +79,7 @@ body {
   overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior: contain;
-  scroll-snap-type: y proximity;
+  scroll-snap-type: y mandatory;
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
 }
@@ -93,8 +93,6 @@ body {
 }
 
 .snap-slide.snap-tall {
-  overflow: visible;
-  height: auto;
   scroll-snap-stop: normal;
 }
 
@@ -415,85 +413,119 @@ body {
   object-fit: cover;
 }
 
-.wish-stage {
-  position: relative;
+.wish-panel {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 1.15rem;
+  background: rgba(255, 253, 249, 0.96);
+  box-shadow: 0 10px 28px rgba(61, 12, 18, 0.12);
+}
+
+.wish-composer {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: flex-end;
-  gap: 14px 10px;
-  min-height: 280px;
-  padding: 12px 2px 28px;
+  gap: 0.65rem;
+  padding: 0.85rem 0.85rem 0.7rem;
+  border-bottom: 1px solid rgba(111, 29, 39, 0.08);
 }
 
-.wish-bubble {
-  position: relative;
-  width: min(46%, 168px);
-  border-radius: 1.35rem;
-  background: rgba(255, 253, 249, 0.94);
-  padding: 12px 12px 14px;
-  box-shadow:
-    0 10px 24px rgba(61, 12, 18, 0.1),
-    0 0 0 1px rgba(196, 165, 116, 0.28);
-  animation-name: wish-sway;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
+.wish-composer-fields {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.4rem;
 }
 
-.wish-bubble::after {
-  content: "";
-  position: absolute;
-  bottom: -7px;
-  left: 22px;
-  width: 14px;
-  height: 14px;
-  border-radius: 3px;
-  background: rgba(255, 253, 249, 0.94);
-  transform: rotate(45deg);
-  box-shadow: 3px 3px 8px rgba(61, 12, 18, 0.06);
+.wish-composer-input {
+  width: 100%;
+  border: none;
+  border-radius: 1.1rem;
+  background: #f0e7df;
+  padding: 0.55rem 0.85rem;
+  font-size: 13px;
+  color: var(--maroon);
+  outline: none;
 }
 
-.wish-avatar {
+.wish-composer-text {
+  min-height: 2.6rem;
+  resize: none;
+}
+
+.wish-composer-send {
+  align-self: flex-end;
+  border-radius: 999px;
+  background: var(--maroon);
+  padding: 0.4rem 1rem;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ivory);
+}
+
+.wish-composer-send:disabled {
+  opacity: 0.6;
+}
+
+.wish-feed {
+  max-height: min(46svh, 360px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.75rem 0.85rem 1rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.wish-comment {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.wish-comment:last-child {
+  margin-bottom: 0;
+}
+
+.wish-comment-avatar {
   display: grid;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
   place-items: center;
-  width: 28px;
-  height: 28px;
-  margin-bottom: 8px;
   border-radius: 999px;
   background: linear-gradient(145deg, #9a3b46, #6f1d27);
   color: #f7eee6;
-  font-size: 12px;
-  font-weight: 600;
-  box-shadow: 0 0 0 2px #e6d3b3;
+  font-size: 13px;
+  font-weight: 700;
 }
 
-.wish-bubble-1 {
-  margin-top: 8px;
-}
-.wish-bubble-2 {
-  margin-top: 36px;
-}
-.wish-bubble-3 {
-  margin-top: 4px;
-}
-.wish-bubble-4 {
-  margin-top: 28px;
-}
-.wish-bubble-5 {
-  margin-top: 16px;
-}
-.wish-bubble-6 {
-  margin-top: 40px;
+.wish-comment-bubble {
+  min-width: 0;
+  border-radius: 1.05rem;
+  background: #efe4dc;
+  padding: 0.4rem 0.75rem 0.5rem;
 }
 
-@keyframes wish-sway {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-2.2deg);
-  }
-  50% {
-    transform: translateY(-14px) rotate(2.8deg);
-  }
+.wish-comment-name {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--maroon-deep);
+}
+
+.wish-comment-text {
+  margin-top: 0.12rem;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #5a2a30;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.wish-comment-time {
+  margin-top: 0.2rem;
+  padding-left: 0.75rem;
+  font-size: 11px;
+  color: rgba(111, 29, 39, 0.5);
 }
 
 .sparkle-twinkle {
@@ -708,7 +740,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wish-bubble,
   .petal,
   .petal.alt,
   .heart-fall,

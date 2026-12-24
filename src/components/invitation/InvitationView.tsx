@@ -273,7 +273,7 @@ export function InvitationView({ payload }: { payload: InvitationPayload }) {
             </div>
           </SnapSlide>
 
-          <SnapSlide bg={PHOTOS.hands} tall position="center 18%">
+          <SnapSlide bg={PHOTOS.hands} position="center 18%">
             <TitleFlourish eyebrow="Wedding Wish">
               Ucapan & Doa
             </TitleFlourish>

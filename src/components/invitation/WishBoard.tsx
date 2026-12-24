@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
 
 type Wish = {
   id: string;
@@ -12,6 +11,21 @@ type Wish = {
 
 function initialOf(name: string) {
   return (name.trim()[0] ?? "?").toUpperCase();
+}
+
+function timeAgo(iso: string) {
+  const diff = Date.now() - new Date(iso).getTime();
+  const minutes = Math.max(0, Math.floor(diff / 60_000));
+  if (minutes < 1) return "Baru saja";
+  if (minutes < 60) return `${minutes} mnt`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours} jam`;
+  const days = Math.floor(hours / 24);
+  if (days < 7) return `${days} hr`;
+  return new Date(iso).toLocaleDateString("id-ID", {
+    day: "numeric",
+    month: "short",
+  });
 }
 
 export function WishBoard({
@@ -47,63 +61,53 @@ export function WishBoard({
   }
 
   return (
-    <div>
-      <motion.form
-        onSubmit={submit}
-        className="frame-border rounded-[1.6rem] bg-white/80 p-5"
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-      >
-        <input
-          value={name}
-          onChange={(event) => setName(event.target.value)}
-          placeholder="Nama"
-          className="w-full rounded-xl border border-maroon/15 bg-ivory px-3 py-2 text-sm text-maroon outline-none"
-        />
-        <textarea
-          value={message}
-          onChange={(event) => setMessage(event.target.value)}
-          placeholder="Tulis ucapan dan doa terbaik..."
-          className="mt-3 min-h-24 w-full rounded-xl border border-maroon/15 bg-ivory px-3 py-2 text-sm text-maroon outline-none"
-        />
-        <motion.button
-          type="submit"
-          disabled={status === "saving"}
-          className="mt-3 w-full rounded-full bg-maroon py-3 text-sm tracking-[0.16em] text-ivory uppercase disabled:opacity-60"
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.97 }}
-        >
-          {status === "saving" ? "Mengirim..." : "Kirim Ucapan"}
-        </motion.button>
-        {status === "error" ? (
-          <p className="mt-2 text-center text-xs text-red-700">Gagal mengirim ucapan.</p>
-        ) : null}
-      </motion.form>
+    <div className="wish-panel">
+      <form onSubmit={submit} className="wish-composer">
+        <div className="wish-comment-avatar">{initialOf(name || guestName)}</div>
+        <div className="wish-composer-fields">
+          <input
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+            placeholder="Nama"
+            className="wish-composer-input"
+          />
+          <textarea
+            value={message}
+            onChange={(event) => setMessage(event.target.value)}
+            placeholder="Tulis komentar..."
+            rows={2}
+            className="wish-composer-input wish-composer-text"
+          />
+          <button
+            type="submit"
+            disabled={status === "saving"}
+            className="wish-composer-send"
+          >
+            {status === "saving" ? "Mengirim..." : "Kirim"}
+          </button>
+          {status === "error" ? (
+            <p className="text-xs text-red-700">Gagal mengirim ucapan.</p>
+          ) : null}
+        </div>
+      </form>
 
       {wishes.length === 0 ? (
-        <p className="mt-6 text-center text-sm text-maroon/50">
+        <p className="px-4 py-6 text-center text-sm text-maroon/50">
           Jadilah yang pertama memberi ucapan.
         </p>
       ) : (
-        <div className="mt-6 space-y-3 pb-8">
-          {wishes.map((wish, index) => (
-            <motion.article
-              key={wish.id}
-              className="rounded-2xl bg-white/92 px-4 py-3 shadow-sm ring-1 ring-gold/25"
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ delay: Math.min(index, 8) * 0.04, duration: 0.4 }}
-            >
-              <div className="flex items-center gap-2">
-                <div className="wish-avatar mb-0">{initialOf(wish.name)}</div>
-                <p className="font-display text-[16px] leading-tight text-maroon">{wish.name}</p>
+        <div className="wish-feed">
+          {wishes.map((wish) => (
+            <article key={wish.id} className="wish-comment">
+              <div className="wish-comment-avatar">{initialOf(wish.name)}</div>
+              <div className="min-w-0 flex-1">
+                <div className="wish-comment-bubble">
+                  <p className="wish-comment-name">{wish.name}</p>
+                  <p className="wish-comment-text">{wish.message}</p>
+                </div>
+                <p className="wish-comment-time">{timeAgo(wish.createdAt)}</p>
               </div>
-              <p className="mt-2 whitespace-pre-wrap text-[13px] leading-5 text-maroon/80">
-                {wish.message}
-              </p>
-            </motion.article>
+            </article>
           ))}
         </div>
       )}
